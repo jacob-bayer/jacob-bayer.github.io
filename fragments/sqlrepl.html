@@ -1,0 +1,191 @@
+<div class="fade-in">
+
+    <!-- Back nav -->
+    <div class="mb-8">
+        <button
+            hx-get="fragments/projects.html"
+            hx-target="#content"
+            hx-swap="innerHTML"
+            onclick="setActive('projects')"
+            class="text-slate-400 hover:text-white transition-colors duration-150 text-sm cursor-pointer flex items-center gap-1.5">
+            ← Projects
+        </button>
+    </div>
+
+    <!-- Header -->
+    <div class="mb-8">
+        <h1 class="text-4xl font-bold text-white">sqlrepl</h1>
+        <p class="text-slate-400 text-lg mt-2">An interactive SQL REPL for BigQuery that respects your time</p>
+        <div class="flex flex-wrap gap-2 mt-4">
+            <span class="px-3 py-1 bg-slate-800 border border-slate-700 text-slate-300 text-sm rounded-md font-mono">Python</span>
+            <span class="px-3 py-1 bg-slate-800 border border-slate-700 text-slate-300 text-sm rounded-md font-mono">BigQuery</span>
+            <span class="px-3 py-1 bg-slate-800 border border-slate-700 text-slate-300 text-sm rounded-md font-mono">ptpython</span>
+            <span class="px-3 py-1 bg-slate-800 border border-slate-700 text-slate-300 text-sm rounded-md font-mono">rich</span>
+            <span class="px-3 py-1 bg-slate-800 border border-slate-700 text-slate-300 text-sm rounded-md font-mono">sqlfluff</span>
+            <span class="px-3 py-1 bg-slate-800 border border-slate-700 text-slate-300 text-sm rounded-md font-mono">sqlglot</span>
+            <span class="px-3 py-1 bg-slate-800 border border-slate-700 text-slate-300 text-sm rounded-md font-mono">Jupyter</span>
+        </div>
+    </div>
+
+    <!-- Prose + Features -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 mb-12">
+
+        <!-- Left: prose -->
+        <div class="space-y-4 text-slate-300 leading-relaxed">
+            <h2 class="text-lg font-semibold text-white">What it is</h2>
+            <p>
+                sqlrepl is a Python-powered interactive REPL for BigQuery that runs entirely in your
+                terminal. It combines a full Python environment — backed by a live Jupyter kernel — with
+                a clean SQL interface, so you can query, transform, and inspect data without ever leaving
+                the command line.
+            </p>
+            <p>
+                The problem it solves is context switching. The typical BigQuery workflow means jumping
+                between the GCP console, a Jupyter notebook, and a local Python shell — losing state and
+                focus every time. sqlrepl collapses all of that into a single, fast, keyboard-driven
+                interface.
+            </p>
+            <p>
+                It's built for data scientists and analysts who already live in the terminal and want
+                their data tools to feel like the rest of their environment: fast, composable, and
+                controllable with a keyboard. If you know vim, you already know how to edit queries.
+            </p>
+        </div>
+
+        <!-- Right: feature list -->
+        <div>
+            <h2 class="text-lg font-semibold text-white mb-5">Features</h2>
+            <ul class="space-y-4">
+                <li class="flex items-start gap-3">
+                    <span class="text-teal-400 font-mono mt-0.5 flex-shrink-0">✓</span>
+                    <div>
+                        <span class="text-slate-200 font-medium">Vim keybindings</span>
+                        <p class="text-slate-400 text-sm mt-0.5">
+                            ptpython + prompt_toolkit with full normal, insert, and visual mode support.
+                            Edit multi-line queries the way you edit code.
+                        </p>
+                    </div>
+                </li>
+                <li class="flex items-start gap-3">
+                    <span class="text-teal-400 font-mono mt-0.5 flex-shrink-0">✓</span>
+                    <div>
+                        <span class="text-slate-200 font-medium">Jupyter kernel backend</span>
+                        <p class="text-slate-400 text-sm mt-0.5">
+                            A live Python kernel runs alongside the SQL engine. Run Python expressions
+                            between queries, inspect DataFrames, call functions — the full language, not
+                            just SQL.
+                        </p>
+                    </div>
+                </li>
+                <li class="flex items-start gap-3">
+                    <span class="text-teal-400 font-mono mt-0.5 flex-shrink-0">✓</span>
+                    <div>
+                        <span class="text-slate-200 font-medium">Auto-formatting</span>
+                        <p class="text-slate-400 text-sm mt-0.5">
+                            sqlfluff + sqlglot format every query on submit. Consistent style,
+                            zero effort. You write fast SQL, it comes out clean.
+                        </p>
+                    </div>
+                </li>
+                <li class="flex items-start gap-3">
+                    <span class="text-teal-400 font-mono mt-0.5 flex-shrink-0">✓</span>
+                    <div>
+                        <span class="text-slate-200 font-medium">Rich table output</span>
+                        <p class="text-slate-400 text-sm mt-0.5">
+                            Results rendered with the rich library using pandas + PyArrow. Readable,
+                            aligned, and fast even for wide result sets.
+                        </p>
+                    </div>
+                </li>
+                <li class="flex items-start gap-3">
+                    <span class="text-teal-400 font-mono mt-0.5 flex-shrink-0">✓</span>
+                    <div>
+                        <span class="text-slate-200 font-medium">OSC52 clipboard</span>
+                        <p class="text-slate-400 text-sm mt-0.5">
+                            Copy query results to your system clipboard through SSH with no extra tools.
+                            Works from a remote server, in tmux, anywhere.
+                        </p>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Terminal demo -->
+    <div>
+        <h2 class="text-lg font-semibold text-white mb-4">Demo</h2>
+
+        <div class="rounded-xl overflow-hidden border border-slate-700/50"
+             style="box-shadow: 0 0 30px rgba(20,184,166,0.08), 0 16px 40px rgba(0,0,0,0.5);">
+
+            <div class="flex items-center gap-2 px-4 py-3 bg-slate-800 border-b border-slate-700/60">
+                <span class="w-3 h-3 rounded-full bg-red-500/80"></span>
+                <span class="w-3 h-3 rounded-full bg-yellow-500/80"></span>
+                <span class="w-3 h-3 rounded-full bg-green-500/80"></span>
+                <span class="ml-3 text-slate-400 font-mono text-xs">jacob@m3 ~/projects zsh</span>
+            </div>
+
+            <div class="bg-slate-900 p-5 font-mono text-sm leading-relaxed overflow-x-auto">
+
+                <!-- Launch -->
+                <div>
+                    <span class="text-teal-400">jacob@m3</span><span class="text-slate-500"> ~/projects</span>
+                    <span class="text-slate-300"> $</span>
+                    <span class="text-green-400"> sqlrepl --project bigquery-prod</span>
+                </div>
+                <div class="mt-1">
+                    <span class="text-slate-300">✓ Connected to </span><span class="text-teal-400">bigquery-prod</span>
+                    <span class="text-slate-500"> (default: </span><span class="text-slate-300">analytics</span><span class="text-slate-500">)</span>
+                </div>
+                <div class="text-slate-500 text-xs">  Type SQL or Python. :help for commands.</div>
+
+                <!-- Query -->
+                <div class="mt-4">
+                    <span class="text-green-400">sqlrepl</span><span class="text-teal-600">›</span>
+                    <span class="text-slate-200"> SELECT</span>
+                </div>
+                <div class="text-slate-400 pl-8">  date_trunc(created_at, WEEK) AS week,</div>
+                <div class="text-slate-400 pl-8">  COUNT(DISTINCT user_id)      AS active_users,</div>
+                <div class="text-slate-400 pl-8">  ROUND(SUM(revenue_usd), 2)   AS revenue</div>
+                <div class="text-slate-400 pl-8">FROM analytics.events</div>
+                <div class="text-slate-400 pl-8">WHERE created_at &gt;= '2024-01-01'</div>
+                <div class="text-slate-400 pl-8">  AND event_type = 'purchase'</div>
+                <div class="text-slate-400 pl-8">GROUP BY 1 ORDER BY 1 DESC LIMIT 5</div>
+                <div class="text-slate-600 text-xs mt-0.5">  → formatted by sqlfluff</div>
+
+                <!-- Results -->
+                <div class="mt-2 text-xs whitespace-pre text-slate-400">┌────────────┬──────────────┬─────────────┐
+│ <span class="text-slate-200">week      </span> │ <span class="text-slate-200">active_users</span> │ <span class="text-slate-200">revenue    </span> │
+├────────────┼──────────────┼─────────────┤
+│ 2024-03-04 │        4,821 │  98,441.02  │
+│ 2024-02-26 │        5,102 │ 104,382.15  │
+│ 2024-02-19 │        4,639 │  91,004.77  │
+│ 2024-02-12 │        4,280 │  87,219.33  │
+│ 2024-02-05 │        3,954 │  82,114.90  │
+└────────────┴──────────────┴─────────────┘</div>
+                <div class="text-slate-500 text-xs mt-1">5 rows · 1.2s · 0.8 MB processed</div>
+
+                <!-- Python expression -->
+                <div class="mt-4">
+                    <span class="text-green-400">sqlrepl</span><span class="text-teal-600">›</span>
+                    <span class="text-slate-500"> # use the result as a DataFrame</span>
+                </div>
+                <div class="mt-0.5">
+                    <span class="text-green-400">sqlrepl</span><span class="text-teal-600">›</span>
+                    <span class="text-slate-200"> df["revenue"].pct_change().mean()</span>
+                </div>
+                <div class="text-slate-300 mt-0.5">
+                    0.0461
+                    <span class="text-slate-500">  # ~4.6% week-over-week growth</span>
+                </div>
+
+                <!-- Cursor -->
+                <div class="mt-3 flex items-center">
+                    <span class="text-green-400">sqlrepl</span><span class="text-teal-600">›</span>
+                    <span class="ml-1.5 w-2 h-4 bg-green-400/70 inline-block animate-pulse"></span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>

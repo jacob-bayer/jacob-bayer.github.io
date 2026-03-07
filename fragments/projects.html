@@ -1,0 +1,142 @@
+<div class="fade-in">
+
+    <div class="mb-10">
+        <h2 class="text-3xl font-bold text-white">Projects</h2>
+        <p class="text-slate-400 mt-2">Tools I built because the existing ones weren't good enough.</p>
+    </div>
+
+    <div class="space-y-6">
+
+        <!-- sqlrepl -->
+        <div class="group bg-slate-800/50 rounded-xl border border-slate-700 p-6
+                    hover:border-teal-500/40 hover:bg-slate-800/70
+                    transition-all duration-200">
+
+            <div class="flex flex-wrap items-start justify-between gap-3 mb-3">
+                <div>
+                    <h3 class="text-xl font-bold text-white">sqlrepl</h3>
+                    <p class="text-slate-400 text-sm mt-1">An interactive SQL REPL for BigQuery that respects your time</p>
+                </div>
+                <span class="font-mono text-xs bg-slate-900 border border-slate-600/80 text-teal-400 px-2.5 py-1 rounded-md flex-shrink-0">
+                    $ sqlrepl
+                </span>
+            </div>
+
+            <p class="text-slate-300 leading-relaxed mb-5">
+                Most BigQuery workflows involve jumping between a browser console, a Jupyter notebook,
+                and a Python shell — constantly context-switching and losing the thread. sqlrepl collapses
+                all of that into one fast, keyboard-driven terminal interface.
+            </p>
+
+            <div class="mb-5">
+                <p class="text-slate-500 text-xs font-mono uppercase tracking-wider mb-3">Technical highlights</p>
+                <ul class="space-y-2 text-slate-400 text-sm">
+                    <li class="flex items-start gap-2.5">
+                        <span class="text-teal-400 mt-0.5 flex-shrink-0">✓</span>
+                        ptpython + prompt_toolkit with full vim keybindings (normal/insert/visual modes)
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                        <span class="text-teal-400 mt-0.5 flex-shrink-0">✓</span>
+                        Jupyter kernel backend — run Python expressions between queries, inspect live DataFrames
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                        <span class="text-teal-400 mt-0.5 flex-shrink-0">✓</span>
+                        sqlfluff + sqlglot auto-formatting applied on every submit
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                        <span class="text-teal-400 mt-0.5 flex-shrink-0">✓</span>
+                        rich-powered table output via pandas + PyArrow — fast and readable
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                        <span class="text-teal-400 mt-0.5 flex-shrink-0">✓</span>
+                        OSC52 clipboard — copy results to system clipboard even over SSH
+                    </li>
+                </ul>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <div class="flex flex-wrap gap-1.5">
+                    <span class="px-2 py-0.5 bg-slate-700 text-slate-300 text-xs rounded-md">Python</span>
+                    <span class="px-2 py-0.5 bg-slate-700 text-slate-300 text-xs rounded-md">BigQuery</span>
+                    <span class="px-2 py-0.5 bg-slate-700 text-slate-300 text-xs rounded-md">ptpython</span>
+                    <span class="px-2 py-0.5 bg-slate-700 text-slate-300 text-xs rounded-md">rich</span>
+                    <span class="px-2 py-0.5 bg-slate-700 text-slate-300 text-xs rounded-md">sqlfluff</span>
+                    <span class="px-2 py-0.5 bg-slate-700 text-slate-300 text-xs rounded-md">sqlglot</span>
+                </div>
+                <button
+                    hx-get="fragments/sqlrepl.html"
+                    hx-target="#content"
+                    hx-swap="innerHTML"
+                    class="text-teal-400 hover:text-teal-300 text-sm font-medium transition-colors duration-150 cursor-pointer flex items-center gap-1">
+                    View details →
+                </button>
+            </div>
+        </div>
+
+        <!-- vimdatatable -->
+        <div class="group bg-slate-800/50 rounded-xl border border-slate-700 p-6
+                    hover:border-teal-500/40 hover:bg-slate-800/70
+                    transition-all duration-200">
+
+            <div class="flex flex-wrap items-start justify-between gap-3 mb-3">
+                <div>
+                    <h3 class="text-xl font-bold text-white">vimdatatable</h3>
+                    <p class="text-slate-400 text-sm mt-1">Navigate DataFrames like you navigate code. No mouse required.</p>
+                </div>
+                <span class="font-mono text-xs bg-slate-900 border border-slate-600/80 text-teal-400 px-2.5 py-1 rounded-md flex-shrink-0">
+                    $ vimtable
+                </span>
+            </div>
+
+            <p class="text-slate-300 leading-relaxed mb-5">
+                A Textual TUI for exploring tabular data — built for people who've learned that touching
+                the mouse breaks flow. If you know vim, you already know how to navigate it. If you
+                don't, the which-key overlay will teach you in seconds.
+            </p>
+
+            <div class="mb-5">
+                <p class="text-slate-500 text-xs font-mono uppercase tracking-wider mb-3">Technical highlights</p>
+                <ul class="space-y-2 text-slate-400 text-sm">
+                    <li class="flex items-start gap-2.5">
+                        <span class="text-teal-400 mt-0.5 flex-shrink-0">✓</span>
+                        Full vim keybindings — hjkl, gg/G, Ctrl+u/d, 0/$
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                        <span class="text-teal-400 mt-0.5 flex-shrink-0">✓</span>
+                        Tabbed views — open multiple datasets and switch with gt/gT
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                        <span class="text-teal-400 mt-0.5 flex-shrink-0">✓</span>
+                        Column filter menu, schema tree, and full-text row search
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                        <span class="text-teal-400 mt-0.5 flex-shrink-0">✓</span>
+                        which-key overlay — press ? to see all available actions
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                        <span class="text-teal-400 mt-0.5 flex-shrink-0">✓</span>
+                        Accepts Parquet files, CSVs, and live pandas DataFrames
+                    </li>
+                </ul>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <div class="flex flex-wrap gap-1.5">
+                    <span class="px-2 py-0.5 bg-slate-700 text-slate-300 text-xs rounded-md">Python</span>
+                    <span class="px-2 py-0.5 bg-slate-700 text-slate-300 text-xs rounded-md">Textual</span>
+                    <span class="px-2 py-0.5 bg-slate-700 text-slate-300 text-xs rounded-md">pandas</span>
+                    <span class="px-2 py-0.5 bg-slate-700 text-slate-300 text-xs rounded-md">PyArrow</span>
+                    <span class="px-2 py-0.5 bg-slate-700 text-slate-300 text-xs rounded-md">Parquet</span>
+                </div>
+                <button
+                    hx-get="fragments/vimdatatable.html"
+                    hx-target="#content"
+                    hx-swap="innerHTML"
+                    class="text-teal-400 hover:text-teal-300 text-sm font-medium transition-colors duration-150 cursor-pointer flex items-center gap-1">
+                    View details →
+                </button>
+            </div>
+        </div>
+
+    </div>
+</div>

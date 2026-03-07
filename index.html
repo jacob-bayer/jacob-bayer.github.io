@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jacob Bayer</title>
+    <script src="https://unpkg.com/htmx.org@2.0.0"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+        .fade-in { animation: fadeIn 0.25s ease-out forwards; }
+
+        @keyframes badgeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+        .badge-animate {
+            animation: badgeIn 0.35s ease-out forwards;
+            opacity: 0;
+        }
+
+        /* Fade content on HTMX swap */
+        .htmx-settling #content { opacity: 0; }
+        #content { transition: opacity 0.15s ease; }
+
+        /* Scrollbar styling */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 3px; }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen">
+
+    <!-- Sticky nav -->
+    <header class="sticky top-0 z-50 bg-slate-950/90 backdrop-blur-sm border-b border-slate-800/80">
+        <nav class="max-w-5xl mx-auto px-6 py-4 flex items-center justify-between">
+            <button
+                hx-get="fragments/home.html"
+                hx-target="#content"
+                hx-swap="innerHTML"
+                onclick="setActive('home')"
+                class="text-teal-400 font-mono font-bold text-xl tracking-tight hover:text-teal-300 transition-colors duration-200 cursor-pointer select-none">
+                jb
+            </button>
+
+            <div class="flex items-center gap-1">
+                <button id="nav-home"
+                    hx-get="fragments/home.html"
+                    hx-target="#content"
+                    hx-swap="innerHTML"
+                    onclick="setActive('home')"
+                    class="nav-link text-slate-400 px-3 py-1.5 rounded-md text-sm transition-all duration-200 cursor-pointer flex items-center gap-1.5 hover:text-slate-200">
+                    About
+                    <span class="text-slate-600 font-mono text-xs">(h)</span>
+                </button>
+
+                <button id="nav-projects"
+                    hx-get="fragments/projects.html"
+                    hx-target="#content"
+                    hx-swap="innerHTML"
+                    onclick="setActive('projects')"
+                    class="nav-link text-slate-400 px-3 py-1.5 rounded-md text-sm transition-all duration-200 cursor-pointer flex items-center gap-1.5 hover:text-slate-200">
+                    Projects
+                    <span class="text-slate-600 font-mono text-xs">(p)</span>
+                </button>
+
+                <button id="nav-setup"
+                    hx-get="fragments/setup.html"
+                    hx-target="#content"
+                    hx-swap="innerHTML"
+                    onclick="setActive('setup')"
+                    class="nav-link text-slate-400 px-3 py-1.5 rounded-md text-sm transition-all duration-200 cursor-pointer flex items-center gap-1.5 hover:text-slate-200">
+                    Setup
+                    <span class="text-slate-600 font-mono text-xs">(s)</span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Content area -->
+    <main class="max-w-5xl mx-auto px-6 py-12">
+        <div id="content"
+             hx-get="fragments/home.html"
+             hx-trigger="load"
+             hx-swap="innerHTML">
+        </div>
+    </main>
+
+    <script>
+        function setActive(section) {
+            document.querySelectorAll('.nav-link').forEach(el => {
+                el.classList.remove('text-teal-400', 'bg-slate-800/60');
+                el.classList.add('text-slate-400');
+            });
+            const active = document.getElementById('nav-' + section);
+            if (active) {
+                active.classList.remove('text-slate-400');
+                active.classList.add('text-teal-400', 'bg-slate-800/60');
+            }
+        }
+
+        function navigate(url, section) {
+            htmx.ajax('GET', url, { target: '#content', swap: 'innerHTML' });
+            setActive(section);
+        }
+
+        // Keyboard shortcuts
+        document.addEventListener('keydown', function(e) {
+            if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+            if (e.metaKey || e.ctrlKey || e.altKey) return;
+            const map = {
+                'h': ['fragments/home.html',     'home'],
+                'p': ['fragments/projects.html', 'projects'],
+                's': ['fragments/setup.html',    'setup'],
+            };
+            if (map[e.key]) {
+                const [url, section] = map[e.key];
+                navigate(url, section);
+            }
+        });
+
+        document.addEventListener('DOMContentLoaded', () => setActive('home'));
+    </script>
+</body>
+</html>

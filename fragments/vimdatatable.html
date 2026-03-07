@@ -1,0 +1,284 @@
+<div class="fade-in">
+
+    <!-- Back nav -->
+    <div class="mb-8">
+        <button
+            hx-get="fragments/projects.html"
+            hx-target="#content"
+            hx-swap="innerHTML"
+            onclick="setActive('projects')"
+            class="text-slate-400 hover:text-white transition-colors duration-150 text-sm cursor-pointer flex items-center gap-1.5">
+            ← Projects
+        </button>
+    </div>
+
+    <!-- Header -->
+    <div class="mb-8">
+        <h1 class="text-4xl font-bold text-white">vimdatatable</h1>
+        <p class="text-slate-400 text-lg mt-2">Navigate DataFrames like you navigate code. No mouse required.</p>
+        <div class="flex flex-wrap gap-2 mt-4">
+            <span class="px-3 py-1 bg-slate-800 border border-slate-700 text-slate-300 text-sm rounded-md font-mono">Python</span>
+            <span class="px-3 py-1 bg-slate-800 border border-slate-700 text-slate-300 text-sm rounded-md font-mono">Textual</span>
+            <span class="px-3 py-1 bg-slate-800 border border-slate-700 text-slate-300 text-sm rounded-md font-mono">pandas</span>
+            <span class="px-3 py-1 bg-slate-800 border border-slate-700 text-slate-300 text-sm rounded-md font-mono">PyArrow</span>
+            <span class="px-3 py-1 bg-slate-800 border border-slate-700 text-slate-300 text-sm rounded-md font-mono">Parquet</span>
+        </div>
+    </div>
+
+    <!-- Prose + Features -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 mb-12">
+
+        <!-- Left: prose -->
+        <div class="space-y-4 text-slate-300 leading-relaxed">
+            <h2 class="text-lg font-semibold text-white">What it is</h2>
+            <p>
+                vimdatatable is a terminal UI for exploring tabular data. Think of it as a spreadsheet
+                viewer that lives entirely in your terminal — controlled entirely by your keyboard, with
+                the same keybindings you already use in Neovim.
+            </p>
+            <p>
+                The problem it solves is simple:
+                <code class="bg-slate-800 px-1.5 py-0.5 rounded text-green-400 text-sm">df.head()</code>
+                doesn't scale to 100-column DataFrames, and scrolling with a trackpad is miserable.
+                vimdatatable gives you a fast, structured way to explore any tabular dataset without
+                leaving the terminal or reaching for the mouse.
+            </p>
+            <p>
+                It accepts Parquet files, CSVs, and live pandas DataFrames — so it drops into existing
+                scripts and workflows without ceremony. Use it from the command line or call it
+                directly from Python.
+            </p>
+        </div>
+
+        <!-- Right: feature list -->
+        <div>
+            <h2 class="text-lg font-semibold text-white mb-5">Features</h2>
+            <ul class="space-y-4">
+                <li class="flex items-start gap-3">
+                    <span class="text-teal-400 font-mono mt-0.5 flex-shrink-0">✓</span>
+                    <div>
+                        <span class="text-slate-200 font-medium">Full vim keybindings</span>
+                        <p class="text-slate-400 text-sm mt-0.5">
+                            hjkl to move, gg/G to jump to first/last row, Ctrl+u/d for
+                            half-page scrolling, 0/$ for first/last column.
+                        </p>
+                    </div>
+                </li>
+                <li class="flex items-start gap-3">
+                    <span class="text-teal-400 font-mono mt-0.5 flex-shrink-0">✓</span>
+                    <div>
+                        <span class="text-slate-200 font-medium">Tabbed views</span>
+                        <p class="text-slate-400 text-sm mt-0.5">
+                            Open multiple datasets simultaneously and switch between them with
+                            gt/gT — like browser tabs, but for DataFrames.
+                        </p>
+                    </div>
+                </li>
+                <li class="flex items-start gap-3">
+                    <span class="text-teal-400 font-mono mt-0.5 flex-shrink-0">✓</span>
+                    <div>
+                        <span class="text-slate-200 font-medium">Column filter &amp; schema tree</span>
+                        <p class="text-slate-400 text-sm mt-0.5">
+                            Toggle column visibility, inspect data types, and run full-text
+                            search across rows — all without leaving the table view.
+                        </p>
+                    </div>
+                </li>
+                <li class="flex items-start gap-3">
+                    <span class="text-teal-400 font-mono mt-0.5 flex-shrink-0">✓</span>
+                    <div>
+                        <span class="text-slate-200 font-medium">which-key overlay</span>
+                        <p class="text-slate-400 text-sm mt-0.5">
+                            Press <kbd class="bg-slate-700 px-1.5 py-0.5 rounded text-xs text-slate-200">?</kbd>
+                            to see all keybindings in context. Discoverable from day one,
+                            no documentation required.
+                        </p>
+                    </div>
+                </li>
+                <li class="flex items-start gap-3">
+                    <span class="text-teal-400 font-mono mt-0.5 flex-shrink-0">✓</span>
+                    <div>
+                        <span class="text-slate-200 font-medium">Custom themes</span>
+                        <p class="text-slate-400 text-sm mt-0.5">
+                            Configurable color schemes built on Textual's CSS-like theming
+                            system. Looks good in any terminal palette.
+                        </p>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Keybindings reference -->
+    <div class="mb-12">
+        <h2 class="text-lg font-semibold text-white mb-4">Keybindings</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+
+            <div class="bg-slate-800/60 rounded-lg border border-slate-700 overflow-hidden">
+                <div class="px-4 py-2.5 bg-slate-800 border-b border-slate-700">
+                    <p class="text-slate-400 text-xs font-mono uppercase tracking-wider">Navigation</p>
+                </div>
+                <table class="w-full text-sm">
+                    <tbody class="divide-y divide-slate-700/40">
+                        <tr class="hover:bg-slate-700/20 transition-colors">
+                            <td class="px-4 py-2.5 font-mono text-teal-400 w-2/5">h j k l</td>
+                            <td class="px-4 py-2.5 text-slate-300">Left / down / up / right</td>
+                        </tr>
+                        <tr class="hover:bg-slate-700/20 transition-colors">
+                            <td class="px-4 py-2.5 font-mono text-teal-400">gg / G</td>
+                            <td class="px-4 py-2.5 text-slate-300">First / last row</td>
+                        </tr>
+                        <tr class="hover:bg-slate-700/20 transition-colors">
+                            <td class="px-4 py-2.5 font-mono text-teal-400">Ctrl+u / d</td>
+                            <td class="px-4 py-2.5 text-slate-300">Half-page up / down</td>
+                        </tr>
+                        <tr class="hover:bg-slate-700/20 transition-colors">
+                            <td class="px-4 py-2.5 font-mono text-teal-400">0 / $</td>
+                            <td class="px-4 py-2.5 text-slate-300">First / last column</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="bg-slate-800/60 rounded-lg border border-slate-700 overflow-hidden">
+                <div class="px-4 py-2.5 bg-slate-800 border-b border-slate-700">
+                    <p class="text-slate-400 text-xs font-mono uppercase tracking-wider">Views &amp; Tools</p>
+                </div>
+                <table class="w-full text-sm">
+                    <tbody class="divide-y divide-slate-700/40">
+                        <tr class="hover:bg-slate-700/20 transition-colors">
+                            <td class="px-4 py-2.5 font-mono text-teal-400 w-2/5">gt / gT</td>
+                            <td class="px-4 py-2.5 text-slate-300">Next / previous tab</td>
+                        </tr>
+                        <tr class="hover:bg-slate-700/20 transition-colors">
+                            <td class="px-4 py-2.5 font-mono text-teal-400">/</td>
+                            <td class="px-4 py-2.5 text-slate-300">Search rows by value</td>
+                        </tr>
+                        <tr class="hover:bg-slate-700/20 transition-colors">
+                            <td class="px-4 py-2.5 font-mono text-teal-400">f</td>
+                            <td class="px-4 py-2.5 text-slate-300">Column filter menu</td>
+                        </tr>
+                        <tr class="hover:bg-slate-700/20 transition-colors">
+                            <td class="px-4 py-2.5 font-mono text-teal-400">?</td>
+                            <td class="px-4 py-2.5 text-slate-300">which-key overlay</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- TUI demo -->
+    <div>
+        <h2 class="text-lg font-semibold text-white mb-4">Demo</h2>
+
+        <div class="rounded-xl overflow-hidden border border-slate-700/50"
+             style="box-shadow: 0 0 30px rgba(20,184,166,0.08), 0 16px 40px rgba(0,0,0,0.5);">
+
+            <div class="flex items-center gap-2 px-4 py-3 bg-slate-800 border-b border-slate-700/60">
+                <span class="w-3 h-3 rounded-full bg-red-500/80"></span>
+                <span class="w-3 h-3 rounded-full bg-yellow-500/80"></span>
+                <span class="w-3 h-3 rounded-full bg-green-500/80"></span>
+                <span class="ml-3 text-slate-400 font-mono text-xs">jacob@m3 ~/projects zsh</span>
+            </div>
+
+            <!-- Launch command -->
+            <div class="bg-slate-900 px-5 py-3 font-mono text-sm border-b border-slate-800">
+                <span class="text-teal-400">jacob@m3</span><span class="text-slate-500"> ~/projects</span>
+                <span class="text-slate-300"> $</span>
+                <span class="text-green-400"> vimtable transactions.parquet users.parquet</span>
+            </div>
+
+            <!-- TUI interface -->
+            <div class="bg-slate-900 font-mono text-xs leading-5 overflow-x-auto">
+
+                <!-- Tab bar -->
+                <div class="flex border-b border-slate-700 bg-slate-900">
+                    <div class="px-4 py-1.5 border-r border-slate-700 bg-teal-900/25 text-teal-400" style="border-bottom: 2px solid #14b8a6;">
+                        transactions.parquet
+                    </div>
+                    <div class="px-4 py-1.5 border-r border-slate-700 text-slate-500 hover:text-slate-300">
+                        users.parquet
+                    </div>
+                    <div class="px-4 py-1.5 text-slate-600 text-xs flex items-center ml-auto pr-3">
+                        gt/gT · switch tabs
+                    </div>
+                </div>
+
+                <!-- Column header -->
+                <div class="flex bg-slate-800/70 text-slate-400 border-b border-slate-700 text-xs">
+                    <div class="w-7  px-2 py-1.5 border-r border-slate-700 text-slate-600 flex-shrink-0">#</div>
+                    <div class="w-28 px-3 py-1.5 border-r border-slate-700 flex-shrink-0">date</div>
+                    <div class="w-32 px-3 py-1.5 border-r border-slate-700 flex-shrink-0">user_id</div>
+                    <div class="w-28 px-3 py-1.5 border-r border-slate-700 flex-shrink-0">revenue_usd</div>
+                    <div class="w-24 px-3 py-1.5 border-r border-slate-700 flex-shrink-0">region</div>
+                    <div class="w-24 px-3 py-1.5 flex-shrink-0">event_type</div>
+                </div>
+
+                <!-- Row 1 -->
+                <div class="flex text-slate-400 border-b border-slate-800/60 hover:bg-slate-800/20">
+                    <div class="w-7  px-2 py-1 border-r border-slate-800/40 text-slate-600 flex-shrink-0">1</div>
+                    <div class="w-28 px-3 py-1 border-r border-slate-800/40 flex-shrink-0">2024-03-01</div>
+                    <div class="w-32 px-3 py-1 border-r border-slate-800/40 text-slate-500 flex-shrink-0">usr_4f2a91c</div>
+                    <div class="w-28 px-3 py-1 border-r border-slate-800/40 flex-shrink-0">142.50</div>
+                    <div class="w-24 px-3 py-1 border-r border-slate-800/40 flex-shrink-0">us-east</div>
+                    <div class="w-24 px-3 py-1 flex-shrink-0">purchase</div>
+                </div>
+
+                <!-- Row 2 — cursor row (highlighted) -->
+                <div class="flex border-b border-teal-800/20 text-slate-100" style="background: rgba(20,184,166,0.10);">
+                    <div class="w-7  px-2 py-1 border-r border-teal-800/20 text-slate-500 flex-shrink-0">2</div>
+                    <div class="w-28 px-3 py-1 border-r border-teal-800/20 flex-shrink-0">2024-03-01</div>
+                    <div class="w-32 px-3 py-1 border-r border-teal-800/20 text-teal-300 flex-shrink-0">usr_8b1c44e</div>
+                    <div class="w-28 px-3 py-1 border-r border-teal-800/20 text-green-400 flex-shrink-0">891.00</div>
+                    <div class="w-24 px-3 py-1 border-r border-teal-800/20 flex-shrink-0">eu-west</div>
+                    <div class="w-24 px-3 py-1 flex-shrink-0">purchase</div>
+                </div>
+
+                <!-- Row 3 -->
+                <div class="flex text-slate-400 border-b border-slate-800/60 hover:bg-slate-800/20">
+                    <div class="w-7  px-2 py-1 border-r border-slate-800/40 text-slate-600 flex-shrink-0">3</div>
+                    <div class="w-28 px-3 py-1 border-r border-slate-800/40 flex-shrink-0">2024-03-01</div>
+                    <div class="w-32 px-3 py-1 border-r border-slate-800/40 text-slate-500 flex-shrink-0">usr_2d9f03b</div>
+                    <div class="w-28 px-3 py-1 border-r border-slate-800/40 flex-shrink-0">28.00</div>
+                    <div class="w-24 px-3 py-1 border-r border-slate-800/40 flex-shrink-0">us-west</div>
+                    <div class="w-24 px-3 py-1 flex-shrink-0">refund</div>
+                </div>
+
+                <!-- Row 4 -->
+                <div class="flex text-slate-400 border-b border-slate-800/60 hover:bg-slate-800/20">
+                    <div class="w-7  px-2 py-1 border-r border-slate-800/40 text-slate-600 flex-shrink-0">4</div>
+                    <div class="w-28 px-3 py-1 border-r border-slate-800/40 flex-shrink-0">2024-03-02</div>
+                    <div class="w-32 px-3 py-1 border-r border-slate-800/40 text-slate-500 flex-shrink-0">usr_7a4e22f</div>
+                    <div class="w-28 px-3 py-1 border-r border-slate-800/40 flex-shrink-0">339.99</div>
+                    <div class="w-24 px-3 py-1 border-r border-slate-800/40 flex-shrink-0">ap-south</div>
+                    <div class="w-24 px-3 py-1 flex-shrink-0">purchase</div>
+                </div>
+
+                <!-- Row 5 -->
+                <div class="flex text-slate-400 border-b border-slate-800/40 hover:bg-slate-800/20">
+                    <div class="w-7  px-2 py-1 border-r border-slate-800/40 text-slate-600 flex-shrink-0">5</div>
+                    <div class="w-28 px-3 py-1 border-r border-slate-800/40 flex-shrink-0">2024-03-02</div>
+                    <div class="w-32 px-3 py-1 border-r border-slate-800/40 text-slate-500 flex-shrink-0">usr_1c3b98d</div>
+                    <div class="w-28 px-3 py-1 border-r border-slate-800/40 flex-shrink-0">55.00</div>
+                    <div class="w-24 px-3 py-1 border-r border-slate-800/40 flex-shrink-0">us-east</div>
+                    <div class="w-24 px-3 py-1 flex-shrink-0">purchase</div>
+                </div>
+
+                <!-- Status bar -->
+                <div class="flex items-center justify-between px-3 py-1.5 bg-slate-800 border-t border-slate-700 text-slate-500 text-xs">
+                    <div class="flex items-center gap-4">
+                        <span class="text-teal-400 font-semibold">NORMAL</span>
+                        <span>row 2 / 1,204</span>
+                        <span>col 1 / 8</span>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <span>transactions.parquet</span>
+                        <span class="text-slate-600">? for help</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
