@@ -1,24 +1,19 @@
 # jacob-bayer.github.io
 
-Personal site — [jacobbayer.github.io](https://jacob-bayer.github.io)
+Personal site: [jacob-bayer.github.io](https://jacob-bayer.github.io)
 
-Built with [htmx](https://htmx.org) + [Tailwind CSS](https://tailwindcss.com). No build step.
+One plain HTML page (`index.html`) with its CSS inline. No JavaScript, no build step.
+GitHub Pages serves it from the root of `main`.
 
-## Structure
+## Conventions
 
-```
-index.html        ← main shell (nav, layout)
-fragments/        ← htmx partial pages
-  home.html
-  projects.html
-  setup.html
-  sqlrepl.html
-  vimdatatable.html
-```
+- Links that leave `jacob-bayer.github.io` (GitHub, etc.) open in a new tab:
+  `target="_blank" rel="noopener"`. Links to projects on this domain open in the same tab.
+- Each project card's image is the `docs/screenshot.png` from that project's own Pages site.
 
 ## Local dev
 
-Just open `index.html` in a browser. Or:
+Open `index.html` in a browser, or run:
 
 ```bash
 python3 -m http.server 8080
